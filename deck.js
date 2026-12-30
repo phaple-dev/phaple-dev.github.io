@@ -1,6 +1,8 @@
 'use strict';
 const chapters = [...document.querySelectorAll('.chapter')];
 const status = document.querySelector('#chapter-status');
+const nav = document.querySelector('header nav');
+const navigationLinks = [...nav.querySelectorAll('a')];
 const nextChapter = document.querySelector('#chapter-next');
 const previousChapter = document.querySelector('#chapter-previous');
 const portrait = document.querySelector('.portrait');
@@ -24,7 +26,12 @@ function show(index, updateHistory = true, focus = false) {
     panel.inert = position !== index;
   });
   document.body.dataset.chapter = chapter.id;
-  status.textContent = (index + 1) + ' / ' + chapters.length + ' · ' + chapter.dataset.name;
+  updateChapterDisplay();
+  const navTarget = index >= 3 && index <= 7 ? '#arcanic' : '#' + chapter.id;
+  navigationLinks.forEach(link => {
+    if (link.hash === navTarget) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
   if (updateHistory) history.replaceState(null, '', chapterUrl(chapter.id));
   nextChapter.hidden = index === chapters.length - 1;
   previousChapter.hidden = index === 0;
@@ -36,6 +43,16 @@ function show(index, updateHistory = true, focus = false) {
   window.scrollTo(0, 0);
   if (focus) chapter.querySelector('h1,h2').focus({preventScroll:true});
 }
+function updateChapterDisplay() {
+  const count = document.createElement('span');
+  count.className = 'chapter-display-count';
+  count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(chapters.length).padStart(2, '0');
+  const title = document.createElement('span');
+  title.className = 'chapter-display-title';
+  title.textContent = chapters[current].dataset.name;
+  status.replaceChildren(count, title);
+}
+
 function chapterUrl(id) {
   const url = new URL(location.href);
   url.searchParams.delete('demo');
@@ -168,20 +185,19 @@ portrait.addEventListener('keydown', event => {
 });
 
 const translations = {
-  intro: ['HÀ NỘI, VIỆT NAM', 'PhapLe', 'Lập trình viên Full-stack<br><em>Tích hợp AI</em>', 'Tôi xây dựng ứng dụng web, tích hợp AI và tự động hóa quy trình.', 'Xem kỹ năng ↓'],
+  intro: ['HÀ NỘI, VIỆT NAM', 'PhapLe', 'Lập trình viên Full-stack<br><em>Tích hợp AI</em>', 'Tôi phát triển ứng dụng web từ giao diện đến triển khai, đồng thời tích hợp chatbot truy xuất tri thức và tự động hóa quy trình vào sản phẩm.', 'Xem kỹ năng ↓', 'Liên hệ ↗'],
   expertise: ['CHUYÊN MÔN', 'Kỹ năng <em>kỹ thuật</em>', '<strong>Web full-stack</strong>Next.js, TypeScript, Tailwind CSS, Node.js, NestJS, MySQL', '<strong>AI và tự động hóa</strong>RAG, chatbot, API AI, OpenClaw, n8n', '<strong>Triển khai</strong>Docker, Linux, Nginx, Git, REST API', '<strong>Làm việc nhóm</strong>Làm rõ yêu cầu, xử lý lỗi production, đọc tài liệu tiếng Anh.', '<strong>Kỹ năng bổ trợ</strong>SEO cơ bản, tìm hiểu AEO và GEO.'],
-  journey: ['2024–2028 · HỌC VẤN', 'Đại học<br>Thăng Long', 'Khoa học máy tính', 'Tập trung vào backend, cơ sở dữ liệu và tích hợp AI.'],
-  arcanic: ['06/2025 – 08/2026 · KINH NGHIỆM', 'ARCANIC', 'Lập trình viên Full-stack', 'Phát triển tính năng với Next.js, NestJS và MySQL.', 'Xây dựng mẫu quy trình n8n và tích hợp RAG.', 'Tham gia phát triển hệ thống học tập AI cho học sinh trung học tại Singapore.'],
+  journey: ['2024–2028 · HỌC VẤN', 'Đại học<br>Thăng Long', 'Khoa học máy tính', 'Học Khoa học máy tính, tập trung vào hệ thống backend, cơ sở dữ liệu và tích hợp AI song song với thực hành phát triển full-stack.'],
+  arcanic: ['06/2025 – 08/2026 · KINH NGHIỆM', 'ARCANIC', 'Lập trình viên Full-stack', 'Phát triển tính năng trên giao diện Next.js, API NestJS và lớp dữ liệu MySQL.', 'Xây dựng quy trình n8n tái sử dụng và tích hợp RAG để hệ thống học tập truy xuất ngữ cảnh phù hợp.', 'Tham gia phát triển hệ thống học tập AI cho học sinh trung học tại Singapore.'],
   'cham-van': ['09–11/2025 · DỰ ÁN', 'Chạm Vân', 'Lập trình viên Full-stack', 'Xây dựng website bán đồ gỗ thủ công.', 'Viết API quản lý sản phẩm và đơn hàng.', 'Tích hợp chatbot hỗ trợ khách hàng và lên lịch nội dung bằng n8n.'],
-  '3bow': ['12/2025 – 02/2026 · KINH NGHIỆM', '3BOW<br>DIGITAL', 'Lập trình viên Web', 'Phát triển website doanh nghiệp và REST API với Next.js, Node.js, MySQL.', 'Triển khai với Docker, Linux và Nginx.', 'Tối ưu hiệu năng và quản lý dữ liệu backend.'],
+  '3bow': ['12/2025 – 02/2026 · KINH NGHIỆM', '3BOW<br>DIGITAL', 'Lập trình viên Web', 'Phát triển website doanh nghiệp và REST API với Next.js, Node.js, MySQL.', 'Triển khai với Docker, Linux và Nginx.', 'Xử lý vấn đề hiệu năng trên môi trường production và quản lý dữ liệu backend.'],
   telegram: ['03–06/2026 · DỰ ÁN CÁ NHÂN', 'Telegram<br>Ads AI Bot', 'Lập trình viên tự động hóa AI', 'Dùng OpenClaw AI và API AI để xử lý nội dung quảng cáo, tự động hóa tác vụ SEO.'],
   community: ['CUỘC THI VÀ CỘNG ĐỒNG', 'AI thực chiến 2026', 'Thí sinh · Bảng 7', 'Có mặt trong phần giới thiệu Bảng 7.', 'Tham gia VPNT AI 2026.', 'Giới thiệu thí sinh Bảng 7 · AI thực chiến 2026', 'Phát sóng trên VTV2 · Mùa 2, Tập 9'],
-  contact: ['LIÊN HỆ', 'Kết nối với tôi', 'Tôi đang tìm cơ hội phát triển Full-stack và tích hợp AI.', 'Gửi email ↗', 'LinkedIn ↗']
+  contact: ['LIÊN HỆ', 'Kết nối với tôi', 'Tôi quan tâm đến vị trí phát triển full-stack và tích hợp AI. Nếu đội ngũ đang tuyển dụng, hãy gửi email cho tôi về vị trí và sản phẩm của anh chị.', 'phap.lv1106@gmail.com ↗', 'LinkedIn ↗', 'Mã nguồn portfolio ↗']
 };
 const chapterNames = ['Giới thiệu','Chuyên môn','Học vấn','ARCANIC','Chạm Vân','3BOW DIGITAL','Telegram Ads AI Bot','Cộng đồng','Liên hệ'];
 const language = document.querySelector('#language');
 const themeButton = document.querySelector('#theme');
-const nav = document.querySelector('header nav');
 const englishNames = chapters.map(chapter => chapter.dataset.name);
 const localizedNodes = chapters.map(chapter => [...chapter.querySelectorAll('.copy h1,.copy h2,.copy p,.copy li,.copy a,figcaption')]);
 const englishCopy = localizedNodes.map(nodes => nodes.map(node => node.innerHTML));
@@ -245,7 +261,7 @@ function setLanguage(value) {
   previousChapter.parentElement.setAttribute('aria-label', vi ? 'Chuyển phần' : 'Chapter navigation');
   language.textContent = vi ? 'EN' : 'VI';
   language.setAttribute('aria-label', vi ? 'Chuyển sang tiếng Anh' : 'Switch to Vietnamese');
-  status.textContent = (current + 1) + ' / ' + chapters.length + ' · ' + chapters[current].dataset.name;
+  updateChapterDisplay();
   localStorage.setItem('phaple-language', value);
   updateThemeLabel();
 }

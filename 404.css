@@ -1,14 +1,14 @@
 :root {
-  color-scheme: light;
-  --ink: #12141a;
-  --action: #2e0000;
-  --lime: #f6ff00;
-  --blue: #0090ff;
-  --alert: #e01e5a;
-  --canvas: #f2efe8;
-  --lilac: #ded7da;
-  --paper: #f9f9f9;
-  --muted: #646464;
+  color-scheme: dark;
+  --ink: #f5f5f5;
+  --action: #f5f5f5;
+  --signal: #f2bf1d;
+  --blue: #408cff;
+  --alert: #ff4040;
+  --canvas: #000;
+  --screen: #0a0a0a;
+  --panel: #141414;
+  --muted: #a5a5a8;
   font-family: Geist, system-ui, sans-serif;
   color: var(--ink);
   background: var(--canvas);
@@ -17,7 +17,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
 .masthead {
   width: min(100% - 32px, 1040px);
@@ -26,7 +26,7 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #12141a20;
+  border-bottom: 1px solid #515155;
 }
 
 .brand, .contact, .home {
@@ -42,14 +42,14 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
-  color: var(--ink);
-  background: var(--lime);
+  color: var(--canvas);
+  background: var(--signal);
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
 }
 
 .contact { padding: 10px 0 10px 12px; font-size: 14px; }
-.contact:hover { color: #005bab; }
+.contact:hover { color: var(--blue); }
 
 .error-page {
   width: min(100% - 32px, 899px);
@@ -63,16 +63,19 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
   min-height: clamp(250px, 45vw, 430px);
   overflow: hidden;
   place-items: center;
-  border: 1px solid #12141a20;
+  border: 1px solid #515155;
   border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 68%, #fbffb0, transparent 60%), var(--lilac);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #ffffff08 3px 4px),
+    radial-gradient(ellipse at 50% 65%, #262419, var(--screen) 66%);
+  box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 38px #000;
 }
 
 .signal, .orbit, .scan { position: absolute; pointer-events: none; }
 .signal {
   inset: -14%;
   z-index: -3;
-  background: radial-gradient(circle, var(--lime) 1.35px, transparent 1.7px) 0 0 / 9px 9px;
+  background: radial-gradient(circle, #f2bf1d65 1px, transparent 1.7px) 0 0 / 9px 9px;
   mask-image: radial-gradient(ellipse at center, transparent 28%, #000 48%, transparent 69%);
   animation: signal-pulse 7s ease-in-out infinite;
 }
@@ -82,7 +85,7 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
   width: 84%;
   height: 44%;
   bottom: 19%;
-  border: 1px solid #12141a25;
+  border: 1px solid #e9e9e935;
   border-radius: 50%;
   transform: rotate(-8deg);
 }
@@ -99,7 +102,7 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
   z-index: -1;
   width: 68%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--blue), var(--lime), transparent);
+  background: linear-gradient(90deg, transparent, var(--blue), var(--signal), transparent);
   opacity: .6;
   animation: scan 7s ease-in-out infinite alternate;
 }
@@ -111,9 +114,9 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
   align-items: center;
   gap: 7px;
   padding: 7px 9px;
-  border: 1px solid #12141a20;
+  border: 1px solid #515155;
   border-radius: 8px;
-  background: var(--paper);
+  background: var(--panel);
   font: 500 10px/1.2 "IBM Plex Mono", monospace;
   letter-spacing: .06em;
 }
@@ -139,7 +142,7 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
 .digit {
   display: block;
   transform-origin: 50% 92%;
-  text-shadow: 0 3px var(--paper), 0 8px 22px #2e00002b;
+  text-shadow: 0 2px #626267, 0 0 28px #f2bf1d52;
   animation: topple 6.4s infinite both;
 }
 
@@ -172,13 +175,13 @@ a:focus-visible { outline: 2px solid #005bab; outline-offset: 5px; }
 .home {
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--action);
-  color: var(--paper);
+  color: var(--canvas);
   font-size: 14px;
   transition: transform 160ms ease-out, background-color 160ms ease-out;
 }
-.home:hover { background: var(--ink); transform: translateY(-2px); }
+.home:hover { background: var(--signal); transform: translateY(-2px); }
 .home:active { transform: translateY(0) scale(.98); }
 
 @media (prefers-reduced-motion: reduce) {

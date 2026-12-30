@@ -174,3 +174,72 @@ body.enhanced .chapter.active :is(.copy a, .copy h1, .copy h2):focus-visible {
     animation: none !important;
   }
 }
+
+/* A compact chapter readout borrows the rhythm of a CRT channel display. */
+.chapter-display {
+  display: none;
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(340px, calc(100% - 174px));
+  min-height: 34px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  color: #f5f5f5;
+  background: #101012;
+  border: 1px solid #515155;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #000;
+  font: 500 .72rem/1.25 "IBM Plex Mono", monospace;
+  pointer-events: none;
+}
+.enhanced .chapter-display { display: flex; }
+.chapter-display-count { color: #f2bf1d; white-space: nowrap; }
+.chapter-display-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  animation: console-readout 380ms steps(19,end) both;
+}
+.chapter-display-title::after {
+  display: inline-block;
+  width: .48em;
+  height: .85em;
+  margin-inline-start: .35em;
+  background: #f2bf1d;
+  content: "";
+  vertical-align: -.08em;
+  animation: console-caret 700ms steps(1,end) both;
+}
+:root[data-theme="light"] .chapter-display {
+  color: #22212b;
+  background: #f8f6fb;
+  border-color: #a7abc5;
+  box-shadow: none;
+}
+:root[data-theme="light"] .chapter-display-count { color: #584e88; }
+:root[data-theme="light"] .chapter-display-title::after { background: #584e88; }
+header nav a[aria-current="location"] { text-decoration: underline; text-underline-offset: 5px; }
+
+@keyframes console-readout {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes console-caret {
+  0%, 50% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .chapter-display { font-size: .62rem; gap: 6px; padding-inline: 7px; }
+  .theme-control .theme-hint { inset: auto auto calc(100% + 5px) 0; }
+  .chapter { padding-bottom: max(76px, calc(62px + env(safe-area-inset-bottom))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-display-title, .chapter-display-title::after { animation: none; }
+  .chapter-display-title::after { display: none; }
+}
