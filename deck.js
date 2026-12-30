@@ -233,18 +233,32 @@ function setTheme(value) {
   localStorage.setItem('phaple-theme', value);
   updateThemeLabel();
 }
-function prepareSkillStream() {
-  let time = 130;
-  for (const row of document.querySelectorAll('#expertise .skills > p')) {
-    const label = row.querySelector('strong');
-    time = streamText(label, time) + 42;
-    time = streamText(row, time) + 44;
+function prepareChapterStream(chapter) {
+  const lines = chapter.querySelectorAll('.copy > :is(h1,h2,p,a), .copy li, .skills > p, .actions > a, figcaption');
+  const words = [];
+  let time = 65;
+  for (const line of lines) {
+    if (line.hidden) continue;
+    time = streamText(line, time, words) + 44;
+  }
+
+  const pace = Math.min(1, 2100 / time);
+  for (const {element, start, duration, steps} of words) {
+    element.style.setProperty('--stream-delay', Math.round(start * pace) + 'ms');
+    element.style.setProperty('--stream-duration', Math.round(duration * pace) + 'ms');
+    element.style.setProperty('--stream-steps', steps);
   }
 }
 
-function streamText(container, time) {
+function streamText(container, time, words) {
   for (const node of [...container.childNodes]) {
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      time = streamText(node, time, words);
+      if (node.matches('strong, br')) time += 42;
+      continue;
+    }
     if (node.nodeType !== Node.TEXT_NODE) continue;
+
     const fragment = document.createDocumentFragment();
     for (const token of node.textContent.split(/(\s+)/u)) {
       if (!token) continue;
@@ -252,15 +266,13 @@ function streamText(container, time) {
         fragment.append(token);
         continue;
       }
-      const word = document.createElement('span');
+      const element = document.createElement('span');
       const steps = [...token].length;
       const duration = Math.max(18, steps * 3);
-      word.className = 'skill-stream-word';
-      word.textContent = token;
-      word.style.setProperty('--stream-delay', time + 'ms');
-      word.style.setProperty('--stream-duration', duration + 'ms');
-      word.style.setProperty('--stream-steps', steps);
-      fragment.append(word);
+      element.className = 'stream-word';
+      element.textContent = token;
+      words.push({element, start: time, duration, steps});
+      fragment.append(element);
       time += duration;
     }
     node.replaceWith(fragment);
@@ -280,14 +292,8 @@ function setLanguage(value) {
     chapter.dataset.name = vi ? chapterNames[index] : englishNames[index];
     const copy = vi ? translations[chapter.id] : englishCopy[index];
     localizedNodes[index].forEach((node,position) => { node.innerHTML = copy[position]; node.hidden = copy[position] === ''; });
-    const lines = chapter.querySelectorAll('.copy > :is(h1,h2,p,a), .copy li, .skills > p, .actions > a, figcaption');
-    let visibleLine = 0;
-    lines.forEach(line => {
-      line.style.setProperty('--reveal-delay', Math.min(visibleLine * 54, 378) + 'ms');
-      if (!line.hidden) visibleLine += 1;
-    });
+    prepareChapterStream(chapter);
   });
-  prepareSkillStream();
   nav.setAttribute('aria-label', vi ? 'Các mục hồ sơ' : 'Portfolio chapters');
   nav.querySelectorAll('a').forEach((link,index) => {
     link.textContent = (vi ? ['Kỹ năng','Kinh nghiệm','Liên hệ'] : ['Skills','Experience','Contact'])[index];

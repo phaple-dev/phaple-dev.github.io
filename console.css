@@ -136,30 +136,26 @@ body.enhanced[data-direction] .chapter.active {
   to { opacity: 1; }
 }
 
-/* Keep layout and accessible text intact while individual content blocks resolve. */
+/* The word stream owns the content entrance and leaves the layout in place. */
 body.enhanced .chapter.active .copy > * { animation: none; }
 
-body.enhanced .chapter.active :is(.copy > :is(h1,h2,p,a), .copy li, .skills > p, .actions > a, figcaption) {
-  animation: console-line 300ms var(--reveal-delay, 0ms) cubic-bezier(.2,.75,.25,1) both;
+.stream-word {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
-body.enhanced .chapter.active .copy > :is(.label,h1,h2) {
-  animation-name: console-scan;
-  animation-timing-function: steps(15,end);
+body.enhanced .chapter.active .stream-word {
+  animation: chapter-stream var(--stream-duration) var(--stream-delay) steps(var(--stream-steps), end) backwards;
 }
 
-body.enhanced .chapter.active :is(.copy a, .copy h1, .copy h2):focus-visible {
+body.enhanced .chapter.active :is(a:hover, a:active, :focus-visible) .stream-word {
   animation: none;
 }
 
-@keyframes console-line {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes console-scan {
-  from { opacity: .55; clip-path: inset(-.15em 100% -.15em -.08em); }
-  to { opacity: 1; clip-path: inset(-.15em -.1em -.15em -.08em); }
+@keyframes chapter-stream {
+  from { clip-path: inset(-.23em 100% -.23em -.015em); }
+  to { clip-path: inset(-.23em -.04em -.23em -.015em); }
 }
 
 @media (max-width: 600px) {
@@ -402,22 +398,4 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
 
 @media (prefers-reduced-motion: reduce) {
   .enhanced .chapter.active .visual-word { animation: none !important; }
-}
-
-/* Reveal measured words in reading order, without replacing the accessible copy. */
-body.enhanced #expertise.active .skills > p { animation: none; }
-
-.skill-stream-word { display: inline-block; }
-
-body.enhanced #expertise.active .skill-stream-word {
-  animation: skill-stream var(--stream-duration) var(--stream-delay) steps(var(--stream-steps), end) both;
-}
-
-@keyframes skill-stream {
-  from { clip-path: inset(-.14em 100% -.18em 0); }
-  to { clip-path: inset(-.14em 0 -.18em 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.enhanced #expertise.active .skill-stream-word { animation: none; }
 }
