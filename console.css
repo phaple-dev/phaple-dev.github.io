@@ -296,16 +296,19 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
 }
 
 /* The 404 screen's signal field sits behind the chapter text and artwork. */
-.console-atmosphere { display: none; }
-
-:root:not([data-theme="light"]) .console-atmosphere {
-  display: block;
+.console-atmosphere {
+  --console-dot: #f2bf1d9c;
+  display: none;
   position: absolute;
   z-index: -1;
-  inset: calc(var(--screen-inset) + 5px);
+  inset: calc(var(--screen-inset, 5px) + 5px);
   overflow: hidden;
   border-radius: 19px;
   pointer-events: none;
+}
+
+:root:not([data-theme="light"]) .console-atmosphere {
+  display: block;
   background:
     radial-gradient(ellipse 38% 26% at 72% 60%, transparent 97%, #b4bac533 98%, transparent 99%),
     radial-gradient(ellipse 43% 31% at 73% 56%, transparent 97%, #f2bf1d29 98%, transparent 99%),
@@ -321,7 +324,7 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
 
 .console-atmosphere::before {
   inset: -8%;
-  background: radial-gradient(circle, #f2bf1d9c .8px, transparent 1.2px) 0 0 / 9px 9px;
+  background: radial-gradient(circle, var(--console-dot) .8px, transparent 1.2px) 0 0 / 9px 9px;
   mask-image: radial-gradient(ellipse at 70% 57%, transparent 24%, #000 42%, #0005 57%, transparent 73%);
   opacity: .45;
 }
@@ -353,11 +356,32 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
   to { transform: translateY(80px); opacity: .48; }
 }
 
-@media (max-width: 600px) {
-  .console-atmosphere::before {
-    mask-image: radial-gradient(ellipse at 79% 83%, transparent 19%, #000 40%, transparent 63%);
+@media (max-width: 600px), (hover: none) and (pointer: coarse) and (max-width: 950px) and (max-height: 520px) {
+  :root[data-theme="light"] .console-atmosphere {
+    --console-dot: #8a6b24a8;
+    display: block;
   }
-  .console-atmosphere::after { top: 77%; width: 66%; }
+
+  :root[data-theme="light"] .enhanced .hero::before { background: none; }
+
+  .console-atmosphere::before {
+    inset: -24px -28px auto;
+    height: min(calc(100% + 48px), 110svh);
+    -webkit-mask-image: radial-gradient(ellipse at 48% 46%, #0004 10%, #000 40%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 48% 46%, #0004 10%, #000 40%, transparent 72%);
+    opacity: .56;
+  }
+
+  .enhanced .chapter.active .console-atmosphere::before {
+    animation: console-field-mobile 5.4s linear infinite alternate;
+  }
+
+  .console-atmosphere::after { top: 60%; width: 66%; }
+}
+
+@keyframes console-field-mobile {
+  from { transform: translate3d(-12px, 9px, 0); }
+  to { transform: translate3d(14px, -22px, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
