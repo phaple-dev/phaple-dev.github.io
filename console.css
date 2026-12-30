@@ -368,3 +368,38 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
   .enhanced .chapter.active .console-atmosphere::before,
   .enhanced .chapter.active .console-atmosphere::after { animation: none !important; }
 }
+
+/* Secondary chapter marks drift around a shallow orbit behind the copy. */
+.visual-word {
+  z-index: 0;
+  --word-travel-x: clamp(8px, 3vw, 40px);
+  --word-travel-y: clamp(6px, 2vh, 20px);
+  transform: perspective(850px) rotateY(-20deg) rotateZ(-7deg);
+}
+
+.enhanced .chapter.active .visual-word {
+  animation: chapter-word-orbit 14s ease-in-out infinite;
+}
+
+.enhanced .chapter.active:nth-child(even) .visual-word {
+  animation-direction: reverse;
+}
+
+@keyframes chapter-word-orbit {
+  0%, 100% {
+    transform: perspective(850px) translate3d(0, 0, 0) rotateY(-20deg) rotateZ(-7deg);
+  }
+  25% {
+    transform: perspective(850px) translate3d(calc(-1 * var(--word-travel-x)), calc(-1 * var(--word-travel-y)), 0) rotateY(-9deg) rotateZ(-2deg);
+  }
+  50% {
+    transform: perspective(850px) translate3d(calc(-1.5 * var(--word-travel-x)), 0, 0) rotateY(5deg) rotateZ(5deg);
+  }
+  75% {
+    transform: perspective(850px) translate3d(calc(-1 * var(--word-travel-x)), var(--word-travel-y), 0) rotateY(-10deg) rotateZ(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enhanced .chapter.active .visual-word { animation: none !important; }
+}

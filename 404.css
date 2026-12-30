@@ -189,3 +189,42 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
   .home { transition: none; }
   .home:hover, .home:active { transform: none; }
 }
+
+/* Fit the recovery action in the first viewport on compact screens. */
+@media (max-height: 760px), (max-width: 540px) {
+  .masthead {
+    min-height: 52px;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .error-page {
+    display: grid;
+    gap: clamp(12px, 2.5svh, 20px);
+    margin-block: clamp(10px, 2.5svh, 22px) max(12px, env(safe-area-inset-bottom));
+  }
+
+  .scene { min-height: clamp(104px, 39svh, 310px); }
+  .scene-status { inset: 10px auto auto 10px; font-size: 9px; }
+  .digits { font-size: clamp(54px, min(19vw, 24svh), 154px); }
+
+  .recovery { margin-top: 0; }
+  .recovery h1 { font-size: clamp(27px, 5vw, 42px); }
+  .recovery p {
+    margin: 9px auto clamp(12px, 2svh, 18px);
+    font-size: clamp(.875rem, 2.1vw, 1rem);
+    line-height: 1.45;
+  }
+
+  .recovery .home { min-height: 44px; }
+}
+
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 600px) {
+  .error-page {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 24px;
+  }
+
+  .scene { min-height: clamp(126px, 56svh, 260px); }
+  .recovery { padding-inline: 4px; }
+}
