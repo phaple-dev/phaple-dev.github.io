@@ -220,6 +220,12 @@ function setLanguage(value) {
     chapter.dataset.name = vi ? chapterNames[index] : englishNames[index];
     const copy = vi ? translations[chapter.id] : englishCopy[index];
     localizedNodes[index].forEach((node,position) => { node.innerHTML = copy[position]; node.hidden = copy[position] === ''; });
+    const lines = chapter.querySelectorAll('.copy > :is(h1,h2,p,a), .copy li, .skills > p, .actions > a, figcaption');
+    let visibleLine = 0;
+    lines.forEach(line => {
+      line.style.setProperty('--reveal-delay', Math.min(visibleLine * 54, 378) + 'ms');
+      if (!line.hidden) visibleLine += 1;
+    });
   });
   nav.setAttribute('aria-label', vi ? 'Các mục hồ sơ' : 'Portfolio chapters');
   nav.querySelectorAll('a').forEach((link,index) => {

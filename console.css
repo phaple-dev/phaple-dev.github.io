@@ -1,0 +1,176 @@
+/* Original console theme for the portfolio chapters. */
+:root { scroll-padding-top: var(--header-height, 80px); }
+:root:not([data-theme="light"]) {
+  --console-black: #000;
+  --graphite: #0a0a0a;
+  --charcoal: #141414;
+  --steel: #39393c;
+  --gunmetal: #2b2b2e;
+  --frost: #f5f5f5;
+  --phosphor: #a5a5a8;
+  --signal-red: #ff4040;
+  --crt-yellow: #f2bf1d;
+  --blue: #8cb9ff;
+  --ink: var(--frost);
+  --bg: var(--console-black);
+  font-family: Geist, "Arial Narrow", system-ui, sans-serif;
+}
+
+:root:not([data-theme="light"]) body > header {
+  min-height: 58px;
+  color: var(--frost);
+  background: linear-gradient(180deg, #28282b, var(--charcoal));
+  border-color: #555559;
+  box-shadow: inset 0 1px #ffffff1a, 0 7px 0 #000;
+}
+
+:root:not([data-theme="light"]) .brand-avatar {
+  border-color: var(--steel);
+}
+
+:root:not([data-theme="light"]) :is(header nav, #language) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .75rem;
+}
+
+:root:not([data-theme="light"]) header nav a:hover {
+  color: var(--crt-yellow);
+}
+
+:root:not([data-theme="light"]) .chapter {
+  --screen-inset: clamp(5px, 1.35vw, 19px);
+  --rule: var(--gunmetal);
+  color: var(--frost);
+  background: var(--console-black);
+}
+
+:root:not([data-theme="light"]) .chapter::before {
+  inset: var(--screen-inset);
+  border: 1px solid #414145;
+  border-radius: 24px;
+  background:
+    repeating-linear-gradient(0deg, #0000 0 3px, #ffffff06 3px 4px),
+    radial-gradient(ellipse at 72% 59%, #242119 0, var(--graphite) 63%);
+  box-shadow: inset 0 0 0 4px var(--charcoal), inset 0 0 44px #000;
+  mask-image: none;
+  animation: none;
+}
+
+:root:not([data-theme="light"]) .chapter::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: var(--screen-inset) auto auto calc(var(--screen-inset) + 25px);
+  width: 54px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--signal-red) 0 11px, #ff404026 11px 50%, transparent);
+  pointer-events: none;
+}
+
+:root:not([data-theme="light"]) .copy .label,
+:root:not([data-theme="light"]) .copy .role,
+:root:not([data-theme="light"]) figcaption {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+:root:not([data-theme="light"]) .copy .label {
+  color: var(--crt-yellow);
+  letter-spacing: .11em;
+}
+
+:root:not([data-theme="light"]) .copy .role,
+:root:not([data-theme="light"]) .copy .community-note,
+:root:not([data-theme="light"]) figcaption { color: var(--phosphor); }
+
+:root:not([data-theme="light"]) .copy :is(h1,h2) {
+  color: var(--frost);
+  font-weight: 750;
+  letter-spacing: -.065em;
+  text-shadow: 0 1px #ffffff2b;
+}
+
+:root:not([data-theme="light"]) .copy :is(p,li) { text-wrap: pretty; }
+:root:not([data-theme="light"]) .copy em,
+:root:not([data-theme="light"]) .skills strong { color: var(--blue); }
+:root:not([data-theme="light"]) .skills p { border-color: #757578; }
+:root:not([data-theme="light"]) .visual-word { color: #bbb8ad; opacity: .12; }
+:root:not([data-theme="light"]) .evidence-frame { border-color: var(--steel); background-color: var(--charcoal); }
+
+:root:not([data-theme="light"]) :is(.pill, #language, .chapter-navigation button) {
+  border: 1px solid var(--steel);
+  border-radius: 7px;
+}
+
+:root:not([data-theme="light"]) :is(#language,.chapter-navigation button,.pill.secondary) {
+  color: var(--frost);
+  background: var(--charcoal);
+}
+
+:root:not([data-theme="light"]) .pill:not(.secondary) {
+  background: var(--frost);
+  color: var(--charcoal);
+}
+
+:root:not([data-theme="light"]) .chapter-navigation button:hover {
+  color: var(--crt-yellow);
+  border-color: var(--crt-yellow);
+}
+
+:root:not([data-theme="light"]) .theme-control {
+  background: var(--charcoal);
+  color: var(--frost);
+}
+
+:root:not([data-theme="light"]) .hero .portrait {
+  border: 1px solid #48484b;
+  background-color: var(--graphite);
+  box-shadow: inset 0 0 0 4px var(--charcoal);
+}
+
+body.enhanced[data-direction] .chapter.active {
+  animation: console-boot 280ms ease-out both;
+}
+
+@keyframes console-boot {
+  from { opacity: .7; }
+  to { opacity: 1; }
+}
+
+/* Keep layout and accessible text intact while individual content blocks resolve. */
+body.enhanced .chapter.active .copy > * { animation: none; }
+
+body.enhanced .chapter.active :is(.copy > :is(h1,h2,p,a), .copy li, .skills > p, .actions > a, figcaption) {
+  animation: console-line 300ms var(--reveal-delay, 0ms) cubic-bezier(.2,.75,.25,1) both;
+}
+
+body.enhanced .chapter.active .copy > :is(.label,h1,h2) {
+  animation-name: console-scan;
+  animation-timing-function: steps(15,end);
+}
+
+body.enhanced .chapter.active :is(.copy a, .copy h1, .copy h2):focus-visible {
+  animation: none;
+}
+
+@keyframes console-line {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes console-scan {
+  from { opacity: .55; clip-path: inset(-.15em 100% -.15em -.08em); }
+  to { opacity: 1; clip-path: inset(-.15em -.1em -.15em -.08em); }
+}
+
+@media (max-width: 600px) {
+  :root:not([data-theme="light"]) .chapter:not(.hero) > .standalone-twin {
+    opacity: .4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.enhanced .chapter.active,
+  body.enhanced .chapter.active :is(.copy *, figcaption) {
+    animation: none !important;
+  }
+}
