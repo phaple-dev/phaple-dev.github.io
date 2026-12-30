@@ -403,3 +403,21 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
 @media (prefers-reduced-motion: reduce) {
   .enhanced .chapter.active .visual-word { animation: none !important; }
 }
+
+/* Reveal measured words in reading order, without replacing the accessible copy. */
+body.enhanced #expertise.active .skills > p { animation: none; }
+
+.skill-stream-word { display: inline-block; }
+
+body.enhanced #expertise.active .skill-stream-word {
+  animation: skill-stream var(--stream-duration) var(--stream-delay) steps(var(--stream-steps), end) both;
+}
+
+@keyframes skill-stream {
+  from { clip-path: inset(-.14em 100% -.18em 0); }
+  to { clip-path: inset(-.14em 0 -.18em 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.enhanced #expertise.active .skill-stream-word { animation: none; }
+}
