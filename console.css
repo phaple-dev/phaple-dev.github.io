@@ -298,3 +298,73 @@ header nav a[aria-current="location"] { text-decoration: underline; text-underli
 @media (prefers-reduced-motion: reduce) {
   .enhanced .chapter.active .console-rim::after { animation: none !important; }
 }
+
+/* The 404 screen's signal field sits behind the chapter text and artwork. */
+.console-atmosphere { display: none; }
+
+:root:not([data-theme="light"]) .console-atmosphere {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--screen-inset) + 5px);
+  overflow: hidden;
+  border-radius: 19px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 26% at 72% 60%, transparent 97%, #b4bac533 98%, transparent 99%),
+    radial-gradient(ellipse 43% 31% at 73% 56%, transparent 97%, #f2bf1d29 98%, transparent 99%),
+    radial-gradient(ellipse at 74% 58%, #d9a32124, transparent 57%);
+}
+
+.console-atmosphere::before,
+.console-atmosphere::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.console-atmosphere::before {
+  inset: -8%;
+  background: radial-gradient(circle, #f2bf1d9c .8px, transparent 1.2px) 0 0 / 9px 9px;
+  mask-image: radial-gradient(ellipse at 70% 57%, transparent 24%, #000 42%, #0005 57%, transparent 73%);
+  opacity: .45;
+}
+
+.console-atmosphere::after {
+  top: 54%;
+  right: 7%;
+  width: 48%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #408cff, #f2bf1d, transparent);
+  box-shadow: 0 0 12px #408cff50;
+  opacity: .5;
+}
+
+.enhanced .chapter.active .console-atmosphere::before {
+  animation: console-field 9s ease-in-out infinite alternate;
+}
+.enhanced .chapter.active .console-atmosphere::after {
+  animation: console-sweep 7s ease-in-out infinite alternate;
+}
+
+@keyframes console-field {
+  from { transform: scale(.95); opacity: .28; }
+  to { transform: scale(1.04); opacity: .52; }
+}
+
+@keyframes console-sweep {
+  from { transform: translateY(-65px); opacity: .2; }
+  to { transform: translateY(80px); opacity: .48; }
+}
+
+@media (max-width: 600px) {
+  .console-atmosphere::before {
+    mask-image: radial-gradient(ellipse at 79% 83%, transparent 19%, #000 40%, transparent 63%);
+  }
+  .console-atmosphere::after { top: 77%; width: 66%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enhanced .chapter.active .console-atmosphere::before,
+  .enhanced .chapter.active .console-atmosphere::after { animation: none !important; }
+}

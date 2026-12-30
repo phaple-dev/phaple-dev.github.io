@@ -66,10 +66,13 @@ function fromHash() {
 }
 chapters.forEach(chapter => {
   chapter.querySelector('h1,h2').tabIndex = -1;
+  const atmosphere = document.createElement('span');
+  atmosphere.className = 'console-atmosphere';
+  atmosphere.setAttribute('aria-hidden', 'true');
   const rim = document.createElement('span');
   rim.className = 'console-rim';
   rim.setAttribute('aria-hidden', 'true');
-  chapter.append(rim);
+  chapter.append(atmosphere, rim);
 });
 fromHash();
 nextChapter.addEventListener('click', () => show(current + 1, true, true));
