@@ -194,7 +194,7 @@ portrait.addEventListener('keydown', event => {
 });
 
 const translations = {
-  intro: ['HÀ NỘI, VIỆT NAM', 'PhapLe', 'Lập trình viên Full-stack<br><em>Tích hợp AI</em>', 'Tôi phát triển ứng dụng web từ giao diện đến triển khai, đồng thời tích hợp chatbot truy xuất tri thức và tự động hóa quy trình vào sản phẩm.', 'Xem kỹ năng ↓', 'Liên hệ ↗'],
+  intro: ['HÀ NỘI, VIỆT NAM', 'PhapLe', 'Lập trình viên Full-stack<br><em>Tích hợp AI</em>', 'Tôi phát triển ứng dụng web từ giao diện đến triển khai, đồng thời tích hợp chatbot truy xuất tri thức và tự động hóa quy trình vào sản phẩm.', 'Xem kỹ năng ↓', 'Liên hệ ↗', 'Hồ sơ tiếng Việt ↗'],
   expertise: ['CHUYÊN MÔN', 'Kỹ năng <em>kỹ thuật</em>', '<strong>Web full-stack</strong>Next.js, TypeScript, Tailwind CSS, Node.js, NestJS, MySQL', '<strong>AI và tự động hóa</strong>RAG, chatbot, API AI, OpenClaw, n8n', '<strong>Triển khai</strong>Docker, Linux, Nginx, Git, REST API', '<strong>Làm việc nhóm</strong>Làm rõ yêu cầu, xử lý lỗi production, đọc tài liệu tiếng Anh.', '<strong>Kỹ năng bổ trợ</strong>SEO cơ bản, tìm hiểu AEO và GEO.'],
   journey: ['2024–2028 · HỌC VẤN', 'Đại học<br>Thăng Long', 'Khoa học máy tính', 'Học Khoa học máy tính, tập trung vào hệ thống backend, cơ sở dữ liệu và tích hợp AI song song với thực hành phát triển full-stack.'],
   arcanic: ['06/2025 – 08/2026 · KINH NGHIỆM', 'ARCANIC', 'Lập trình viên Full-stack', 'Phát triển tính năng trên giao diện Next.js, API NestJS và lớp dữ liệu MySQL.', 'Xây dựng quy trình n8n tái sử dụng và tích hợp RAG để hệ thống học tập truy xuất ngữ cảnh phù hợp.', 'Tham gia phát triển hệ thống học tập AI cho học sinh trung học tại Singapore.'],
