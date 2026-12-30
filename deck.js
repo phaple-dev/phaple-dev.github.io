@@ -64,7 +64,13 @@ if (cleanUrl.href !== location.href) history.replaceState(null, '', cleanUrl);
 function fromHash() {
   show(Math.max(0, chapters.findIndex(chapter => '#' + chapter.id === location.hash)), false);
 }
-chapters.forEach(chapter => chapter.querySelector('h1,h2').tabIndex = -1);
+chapters.forEach(chapter => {
+  chapter.querySelector('h1,h2').tabIndex = -1;
+  const rim = document.createElement('span');
+  rim.className = 'console-rim';
+  rim.setAttribute('aria-hidden', 'true');
+  chapter.append(rim);
+});
 fromHash();
 nextChapter.addEventListener('click', () => show(current + 1, true, true));
 previousChapter.addEventListener('click', () => show(current - 1, true, true));
