@@ -213,8 +213,24 @@ const englishCopy = localizedNodes.map(nodes => nodes.map(node => node.innerHTML
 const evidence = document.querySelector('.community-evidence');
 const evidenceImages = [...evidence.querySelectorAll('img')];
 const englishAlts = evidenceImages.map(image => image.alt);
-let locale = localStorage.getItem('phaple-language') === 'vi' ? 'vi' : 'en';
-let theme = localStorage.getItem('phaple-theme') === 'light' ? 'light' : 'dark';
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The selected setting still applies in this tab if browser storage is blocked.
+  }
+}
+
+let locale = readPreference('phaple-language') === 'vi' ? 'vi' : 'en';
+let theme = readPreference('phaple-theme') === 'light' ? 'light' : 'dark';
 
 function updateThemeLabel() {
   const dark = theme === 'dark';
@@ -230,7 +246,7 @@ function updateThemeLabel() {
 function setTheme(value) {
   theme = value;
   document.documentElement.dataset.theme = value;
-  localStorage.setItem('phaple-theme', value);
+  savePreference('phaple-theme', value);
   updateThemeLabel();
 }
 function prepareChapterStream(chapter) {
@@ -313,7 +329,7 @@ function setLanguage(value) {
   language.textContent = vi ? 'EN' : 'VI';
   language.setAttribute('aria-label', vi ? 'Chuyển sang tiếng Anh' : 'Switch to Vietnamese');
   updateChapterDisplay();
-  localStorage.setItem('phaple-language', value);
+  savePreference('phaple-language', value);
   updateThemeLabel();
 }
 language.addEventListener('click', () => setLanguage(locale === 'en' ? 'vi' : 'en'));

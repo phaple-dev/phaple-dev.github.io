@@ -127,12 +127,15 @@
   box-shadow: inset 0 0 0 4px var(--charcoal);
 }
 
-body.enhanced[data-direction] .chapter.active {
-  animation: console-boot 280ms ease-out both;
+/* Fade the indicator alone so the browser can composite the canvas and text separately. */
+body.enhanced[data-direction] .chapter.active { animation: none; }
+
+:root:not([data-theme="light"]) .enhanced .chapter.active::after {
+  animation: console-boot-signal 280ms ease-out both;
 }
 
-@keyframes console-boot {
-  from { opacity: .7; }
+@keyframes console-boot-signal {
+  from { opacity: .25; }
   to { opacity: 1; }
 }
 
